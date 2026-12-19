@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I-94 traffic patterns · Chitrang</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="echarts.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap head">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M7 21h4l4-11 5 15 4-11h4" stroke="var(--panel)" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>Road operations</div>
+    <nav aria-label="Report"><button data-view="overview" aria-current="page">Overview</button><button data-view="compare">Breakdown</button><button data-view="records">Records</button></nav>
+    <button id="theme" aria-label="Change color theme" title="Change color theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><div><h1>I-94 traffic patterns</h1><p>Hourly vehicle counts at one westbound interstate sensor between Minneapolis and St. Paul.</p></div><div class="period"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v5m8-5v5"/></svg>Oct 2012 – Sep 2018</div></div>
+    <div id="status" role="status">Loading report…</div>
+    <div id="report" hidden>
+      <section class="filters" aria-label="Global filters"><div id="filters"></div><button id="reset">↺ &nbsp; Reset</button></section>
+      <div id="summary"><div id="kpis"></div>
+        <div class="pair">
+          <article><div class="line"><h2 id="chartTitle"></h2><span id="total"></span></div><p id="chartNote"></p><div id="graph"></div></article>
+          <article><h2 id="rankTitle"></h2><p id="rankNote"></p><div id="bars"></div></article>
+        </div>
+        <article id="context"><h2>Key insights <small>Full sample</small></h2><div id="insights"></div></article>
+      </div>
+      <article id="details" hidden>
+        <div class="line"><h2>Source detail</h2><span id="rowCount"></span><input type="search" id="search" aria-label="Search records" placeholder="Search all columns"><button id="download">Export CSV ↓</button></div>
+        <div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+        <div class="pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+      </article>
+      <details><summary>Methods & interpretation</summary><p id="method"></p></details>
+    </div>
+  </main>
+  <footer class="wrap"><a href="https://github.com/CHITRANGrai/metro-traffic-analytics">Built by Chitrang ↗</a><span>Road operations / Oct 2012 – Sep 2018</span></footer>
+</body>
+</html>

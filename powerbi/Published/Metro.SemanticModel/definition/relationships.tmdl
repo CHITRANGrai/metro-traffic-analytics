@@ -1,0 +1,23 @@
+relationship a38afbd6-4edc-5c92-831d-6e72cd58e6dc
+	fromColumn: Activity.'Hour'
+	toColumn: Axis1.'Hour'
+
+relationship f926e1df-ca08-5e65-b54e-9d5f6b3941c7
+	fromColumn: Activity.'Day'
+	toColumn: Axis2.'Day'
+
+relationship 748db404-8d19-5222-b5f2-7c1ecd38ef30
+	fromColumn: Activity.'Weather'
+	toColumn: Axis3.'Weather'
+
+relationship f51c64ee-5134-5323-a9f1-ea5b51ab698d
+	fromColumn: Activity.'Year'
+	toColumn: Axis4.'Year'
+
+relationship 05aac396-8bf8-5123-b8be-e70022a306b6
+	fromColumn: Activity.'Month'
+	toColumn: Axis5.'Month'
+
+relationship f8c07568-98fd-502a-9860-a440da4de18b
+	fromColumn: Activity.'Date'
+	toColumn: Axis6.'Date'

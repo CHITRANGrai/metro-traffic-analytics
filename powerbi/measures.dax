@@ -1,0 +1,37 @@
+// Chitrang | Activity table | Add one measure at a time
+
+// Vehicles per hour • display: #,0.00 • full sample: 3,290.650474
+Vehicles per hour = AVERAGE(Activity[Vehicles])
+
+// Observed hours • display: #,0 • full sample: 40,575.000000
+Observed hours = COUNTROWS(Activity)
+
+// Busy share • display: 0.00% • full sample: 0.239433
+Busy share = AVERAGE(Activity[Busy])
+
+// Vehicle total • display: #,0 • full sample: 133,518,143.000000
+Vehicle total = SUM(Activity[Vehicles])
+
+// Busy hours • display: #,0 • full sample: 9,715.000000
+Busy hours = SUM(Activity[Busy])
+
+// Quiet hours • display: #,0 • full sample: 9,019.000000
+Quiet hours = SUM(Activity[Quiet])
+
+// Low volume share • display: 0.00% • full sample: 0.222280
+Low volume share = AVERAGE(Activity[Quiet])
+
+// Peak vehicles • display: #,0 • full sample: 7,280.000000
+Peak vehicles = MAX(Activity[Vehicles])
+
+// Median volume • display: #,0 • full sample: 3,427.000000
+Median volume = MEDIAN(Activity[Vehicles])
+
+// Observed days • display: #,0 • full sample: 1,860.000000
+Observed days = DISTINCTCOUNT(Activity[Date])
+
+// Hours per date • display: #,0.00 • full sample: 21.814516
+Hours per date = DIVIDE([Observed hours], [Observed days])
+
+// Source rows • display: #,0 • full sample: 48,204.000000
+Source rows = SUM(Activity[Labels])

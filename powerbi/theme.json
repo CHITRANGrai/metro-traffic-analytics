@@ -1,0 +1,13 @@
+{
+  "name": "I-94 traffic patterns",
+  "dataColors": [
+    "#155B7B",
+    "#bd5b20",
+    "#4C7890",
+    "#9B7798",
+    "#64A897"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#182D38",
+  "tableAccent": "#155B7B"
+}

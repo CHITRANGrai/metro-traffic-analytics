@@ -1,0 +1,133 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Vehicles per hour' = AVERAGE(Activity[Vehicles])
+		formatString: #,0.00
+		lineageTag: 82b5e3b7-0b06-54e1-8b8e-8ab6b92ab93c
+
+	measure 'Observed hours' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: eda38b14-0909-5753-881a-eecd564fd9f1
+
+	measure 'Busy share' = AVERAGE(Activity[Busy])
+		formatString: 0.00%
+		lineageTag: 71901187-cdf9-5e72-b56b-7fcc496eaaf3
+
+	measure 'Vehicle total' = SUM(Activity[Vehicles])
+		formatString: #,0
+		lineageTag: 225995e0-86d1-5f4f-a155-defa56bcdd1c
+
+	measure 'Busy hours' = SUM(Activity[Busy])
+		formatString: #,0
+		lineageTag: ff410445-3697-5e83-a5c3-ddef1a86d75a
+
+	measure 'Quiet hours' = SUM(Activity[Quiet])
+		formatString: #,0
+		lineageTag: b5f214bd-6933-52eb-8f1a-ec8cdfb9dfc0
+
+	measure 'Low volume share' = AVERAGE(Activity[Quiet])
+		formatString: 0.00%
+		lineageTag: e890ec80-b432-555f-8e0f-1d5d3ef7bfc4
+
+	measure 'Peak vehicles' = MAX(Activity[Vehicles])
+		formatString: #,0
+		lineageTag: 799a8111-17cf-5c09-beff-1cc5e129180c
+
+	measure 'Median volume' = MEDIAN(Activity[Vehicles])
+		formatString: #,0
+		lineageTag: 872ec6d5-8bbc-5b0d-b27c-3b8a9c9dd019
+
+	measure 'Observed days' = DISTINCTCOUNT(Activity[Date])
+		formatString: #,0
+		lineageTag: 2776e630-b72a-59b9-981b-cba0e6780f0c
+
+	measure 'Hours per date' = DIVIDE([Observed hours], [Observed days])
+		formatString: #,0.00
+		lineageTag: 71b933dd-822f-5e82-993e-a99769681124
+
+	measure 'Source rows' = SUM(Activity[Labels])
+		formatString: #,0
+		lineageTag: e6c4ac0d-70c4-5e68-8af9-2cb51e30e92e
+
+	column 'Timestamp'
+		dataType: string
+		lineageTag: 2ad66b64-6510-5793-99f9-9ba6ed9a7f88
+		summarizeBy: none
+		sourceColumn: Timestamp
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 21e8a8cb-df95-55dc-b915-6b7ee64ddce1
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	column 'Hour'
+		dataType: string
+		lineageTag: 7c4523d5-877a-5361-b5a6-f730754c8ba6
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column 'Day'
+		dataType: string
+		lineageTag: 87f49fa6-2f7e-5816-a126-e42e21284fff
+		summarizeBy: none
+		sourceColumn: Day
+
+	column 'Weather'
+		dataType: string
+		lineageTag: 8c6de743-7c9c-522c-882f-673706b07342
+		summarizeBy: none
+		sourceColumn: Weather
+
+	column 'Year'
+		dataType: int64
+		lineageTag: 3ab660ef-9843-5cc0-8c4a-7411c68fd849
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Month'
+		dataType: string
+		lineageTag: ed453dbc-b49e-5422-9a87-87ddf39fc015
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Vehicles'
+		dataType: int64
+		lineageTag: 571b0f36-4d78-514b-9ad8-2400c1eb86af
+		summarizeBy: none
+		sourceColumn: Vehicles
+
+	column 'Busy'
+		dataType: int64
+		lineageTag: 442df591-14c0-5401-a4ef-77268890d11e
+		summarizeBy: none
+		sourceColumn: Busy
+
+	column 'DayType'
+		dataType: string
+		lineageTag: 20fe0cdb-8991-589d-97c4-a322f9da5939
+		summarizeBy: none
+		sourceColumn: DayType
+
+	column 'Labels'
+		dataType: int64
+		lineageTag: 3682c625-d672-51a2-9d6d-1bd073c34e5d
+		summarizeBy: none
+		sourceColumn: Labels
+
+	column 'Quiet'
+		dataType: int64
+		lineageTag: 2579fc4f-e550-5c4f-84d7-66939c4a3d0f
+		summarizeBy: none
+		sourceColumn: Quiet
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\metro-traffic-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Timestamp", type text}, {"Date", type date}, {"Hour", type text}, {"Day", type text}, {"Weather", type text}, {"Year", Int64.Type}, {"Month", type text}, {"Vehicles", Int64.Type}, {"Busy", Int64.Type}, {"DayType", type text}, {"Labels", Int64.Type}, {"Quiet", Int64.Type}}, "en-US")
+			in
+				Typed

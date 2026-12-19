@@ -1,0 +1,121 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Vehicles per hour], \"m1\", [Observed hours], \"m2\", [Busy share], \"m3\", [Vehicle total], \"m4\", [Busy hours], \"m5\", [Quiet hours], \"m6\", [Low volume share], \"m7\", [Peak vehicles], \"m8\", [Median volume], \"m9\", [Observed days], \"m10\", [Hours per date], \"m11\", [Source rows]))",
+    "expected": [
+      3290.650474430068,
+      40575.0,
+      0.23943314849044978,
+      133518143.0,
+      9715.0,
+      9019.0,
+      0.22227972889710412,
+      7280.0,
+      3427.0,
+      1860.0,
+      21.81451612903226,
+      48204.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Vehicles per hour], \"m1\", [Observed hours], \"m2\", [Busy share], \"m3\", [Vehicle total], \"m4\", [Busy hours], \"m5\", [Quiet hours], \"m6\", [Low volume share], \"m7\", [Peak vehicles], \"m8\", [Median volume], \"m9\", [Observed days], \"m10\", [Hours per date], \"m11\", [Source rows]), Axis1[Hour] = \"23:00\")",
+    "expected": [
+      1490.7103448275861,
+      1740.0,
+      0.0,
+      2593836.0,
+      0.0,
+      296.0,
+      0.17011494252873563,
+      4072.0,
+      1270.5,
+      1740.0,
+      1.0,
+      2040.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Vehicles per hour], \"m1\", [Observed hours], \"m2\", [Busy share], \"m3\", [Vehicle total], \"m4\", [Busy hours], \"m5\", [Quiet hours], \"m6\", [Low volume share], \"m7\", [Peak vehicles], \"m8\", [Median volume], \"m9\", [Observed days], \"m10\", [Hours per date], \"m11\", [Source rows]), Axis2[Day] = \"5 Fri\")",
+    "expected": [
+      3674.777607622937,
+      5877.0,
+      0.37434064999149225,
+      21596668.0,
+      2200.0,
+      1239.0,
+      0.21082184788157224,
+      7241.0,
+      4325.0,
+      268.0,
+      21.92910447761194,
+      6836.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Vehicles per hour], \"m1\", [Observed hours], \"m2\", [Busy share], \"m3\", [Vehicle total], \"m4\", [Busy hours], \"m5\", [Quiet hours], \"m6\", [Low volume share], \"m7\", [Peak vehicles], \"m8\", [Median volume], \"m9\", [Observed days], \"m10\", [Hours per date], \"m11\", [Source rows]), Axis3[Weather] = \"Clouds\")",
+    "expected": [
+      3616.7097798055943,
+      15123.0,
+      0.27335846062289226,
+      54695502.0,
+      4134.0,
+      2485.0,
+      0.1643192488262911,
+      7280.0,
+      4070.0,
+      1672.0,
+      9.044856459330143,
+      15167.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Vehicles per hour], \"m1\", [Observed hours], \"m2\", [Busy share], \"m3\", [Vehicle total], \"m4\", [Busy hours], \"m5\", [Quiet hours], \"m6\", [Low volume share], \"m7\", [Peak vehicles], \"m8\", [Median volume], \"m9\", [Observed days], \"m10\", [Hours per date], \"m11\", [Source rows]), Axis4[Year] = 2017)",
+    "expected": [
+      3376.589119706186,
+      8713.0,
+      0.2481349707333869,
+      29420221.0,
+      2162.0,
+      1853.0,
+      0.21267072190978997,
+      7280.0,
+      3593.0,
+      365.0,
+      23.87123287671233,
+      10605.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Vehicles per hour], \"m1\", [Observed hours], \"m2\", [Busy share], \"m3\", [Vehicle total], \"m4\", [Busy hours], \"m5\", [Quiet hours], \"m6\", [Low volume share], \"m7\", [Peak vehicles], \"m8\", [Median volume], \"m9\", [Observed days], \"m10\", [Hours per date], \"m11\", [Source rows]), Axis5[Month] = \"2017-01\")",
+    "expected": [
+      3120.2647849462364,
+      744.0,
+      0.17876344086021506,
+      2321477.0,
+      133.0,
+      168.0,
+      0.22580645161290322,
+      6772.0,
+      3248.5,
+      31.0,
+      24.0,
+      1026.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Vehicles per hour], \"m1\", [Observed hours], \"m2\", [Busy share], \"m3\", [Vehicle total], \"m4\", [Busy hours], \"m5\", [Quiet hours], \"m6\", [Low volume share], \"m7\", [Peak vehicles], \"m8\", [Median volume], \"m9\", [Observed days], \"m10\", [Hours per date], \"m11\", [Source rows]), Axis6[Date] = DATE(2012,10,4))",
+    "expected": [
+      3747.4583333333335,
+      24.0,
+      0.4166666666666667,
+      89939.0,
+      10.0,
+      5.0,
+      0.20833333333333334,
+      6990.0,
+      4743.5,
+      1.0,
+      24.0,
+      24.0
+    ]
+  }
+]

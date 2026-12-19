@@ -1,0 +1,5 @@
+[project]
+name = "metro-traffic-analytics"
+version = "1.0.0"
+authors = [{name = "Chitrang"}]
+requires-python = ">=3.10"

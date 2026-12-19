@@ -1,0 +1,18 @@
+table 'Axis5'
+	lineageTag: d0017f01-4294-5dc8-9e44-f19233c6bf18
+
+	column 'Month'
+		dataType: string
+		lineageTag: 9a011aa8-4086-5435-a410-4df5a21ef7c4
+		summarizeBy: none
+		sourceColumn: Month
+
+	partition 'Axis5' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\metro-traffic-analytics\powerbi\Published\csv\Axis5.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Month", type text}}, "en-US")
+			in
+				Typed

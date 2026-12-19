@@ -1,0 +1,8 @@
+# Author: Chitrang
+pandas>=2.2,<4
+numpy>=1.26
+scikit-learn>=1.4
+nbclient
+nbformat
+ipykernel
+playwright

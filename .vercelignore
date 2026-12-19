@@ -1,0 +1,7 @@
+data/
+docs/
+excel/
+notebooks/
+powerbi/
+src/
+.env*

@@ -1,0 +1,18 @@
+table 'Axis4'
+	lineageTag: aa031c91-3d1a-5792-afbf-b67ef31d25f8
+
+	column 'Year'
+		dataType: int64
+		lineageTag: 4028ea0e-88e5-5daa-9f9f-01a111567918
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition 'Axis4' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\metro-traffic-analytics\powerbi\Published\csv\Axis4.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Year", Int64.Type}}, "en-US")
+			in
+				Typed

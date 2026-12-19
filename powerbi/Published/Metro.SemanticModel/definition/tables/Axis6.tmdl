@@ -1,0 +1,19 @@
+table 'Axis6'
+	lineageTag: 577b1cd6-7a17-5755-8d8e-fbfc102ad3c2
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 8bbc3f0b-0de5-572f-ab78-80e1638bcd74
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	partition 'Axis6' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\metro-traffic-analytics\powerbi\Published\csv\Axis6.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}}, "en-US")
+			in
+				Typed
